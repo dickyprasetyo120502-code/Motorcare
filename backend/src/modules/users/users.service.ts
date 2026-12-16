@@ -2,6 +2,7 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
@@ -31,6 +32,18 @@ export class UsersService {
       data: dto,
       select: userSelect,
     });
+  }
+
+  async login(email: string, password: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { email },
+      include: { vehicle: true },
+    });
+    if (!user || user.password !== password) {
+      throw new UnauthorizedException('Email atau password salah');
+    }
+    const { password: _, ...safeUser } = user;
+    return safeUser;
   }
 
   findAll() {

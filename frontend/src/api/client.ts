@@ -38,6 +38,11 @@ export const api = {
   // Users
   createUser: (data: { name: string; email: string; password: string }) =>
     request<User>('/users', { method: 'POST', body: JSON.stringify(data) }),
+  login: (data: { email: string; password: string }) =>
+    request<User>('/users/login', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
   getUsers: () => request<User[]>('/users'),
   getUser: (id: string) => request<User>(`/users/${id}`),
   updateUser: (

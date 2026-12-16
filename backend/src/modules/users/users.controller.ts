@@ -20,6 +20,11 @@ export class UsersController {
     return this.usersService.create(dto);
   }
 
+  @Post('login')
+  login(@Body() body: { email: string; password: string }) {
+    return this.usersService.login(body.email, body.password);
+  }
+
   @Get()
   findAll() {
     return this.usersService.findAll();

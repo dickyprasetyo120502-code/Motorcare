@@ -8,7 +8,7 @@ interface AuthScreenProps {
 }
 
 export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register'>('register');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,17 +24,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
         const created = await api.createUser({ name, email, password });
         onAuthenticated(created);
       } else {
-        const users = await api.getUsers();
-        const found = users.find(
-          (u) => u.email.toLowerCase() === email.trim().toLowerCase(),
-        );
-        if (!found) {
-          setError('Email tidak ditemukan. Silakan daftar akun terlebih dahulu.');
-          setLoading(false);
-          return;
-        }
-        const fullUser = await api.getUser(found.id);
-        onAuthenticated(fullUser);
+        const loggedUser = await api.login({ email: email.trim(), password });
+        onAuthenticated(loggedUser);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Terjadi kesalahan');
