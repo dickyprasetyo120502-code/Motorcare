@@ -150,7 +150,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
         </div>
 
         {/* Right Push Card */}
-        <div className="rounded-3xl bg-gradient-to-br from-[#0b2319] via-[#0e2d21] to-[#081510] text-white p-6 flex flex-col justify-between shadow-lg">
+        <div className="rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white p-6 flex flex-col justify-between shadow-lg">
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
             <Bell className="w-6 h-6 text-amber-400" />
           </div>

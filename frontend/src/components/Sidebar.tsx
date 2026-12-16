@@ -58,13 +58,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-[#0b1612] text-white border-r border-emerald-950/60 z-30">
+      <aside className="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-[#0f3d2e] text-white border-r border-emerald-800/60 z-30">
         {/* Brand */}
         <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
           <img
             src="/logo-motorcare.png"
             alt="MotoCare AI"
-            className="h-11 w-auto object-contain"
+            className="h-14 w-auto object-contain"
           />
         </div>
 
@@ -122,7 +122,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </aside>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-[#0b1612]/95 backdrop-blur-md border-t border-white/10 z-40 px-1 py-1.5 flex items-center justify-around">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-[#0f3d2e]/95 backdrop-blur-md border-t border-emerald-800/60 z-40 px-1 py-1.5 flex items-center justify-around">
         {navItems
           .filter((item) => item.id !== 'notifications')
           .map((item) => {

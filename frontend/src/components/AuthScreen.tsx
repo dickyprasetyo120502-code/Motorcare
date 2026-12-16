@@ -35,15 +35,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#07110d] flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl rounded-3xl overflow-hidden bg-[#0d1c16] border border-emerald-900/50 shadow-2xl grid md:grid-cols-2">
+    <div className="min-h-screen bg-[#0d2e23] flex items-center justify-center p-4">
+      <div className="w-full max-w-4xl rounded-3xl overflow-hidden bg-[#123d2f] border border-emerald-700/40 shadow-2xl grid md:grid-cols-2">
         {/* Left Visual Panel */}
-        <div className="relative p-8 flex flex-col justify-between bg-gradient-to-br from-[#0e261d] via-[#0b1a14] to-[#07110d] text-white">
+        <div className="relative p-8 flex flex-col justify-between bg-gradient-to-br from-[#164a39] via-[#123d2f] to-[#0d2e23] text-white">
           <div className="flex items-center gap-3">
             <img
               src="/logo-motorcare.png"
               alt="MotoCare AI"
-              className="h-12 w-auto object-contain"
+              className="h-16 w-auto object-contain"
             />
           </div>
 
@@ -55,18 +55,18 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
             />
           </div>
 
-          <p className="text-xs text-emerald-200/60">
+          <p className="text-xs text-emerald-100/75">
             Pantau kondisi perawatan motor pribadi, jadwal servis, dan riwayat
             penggantian komponen dalam satu tempat.
           </p>
         </div>
 
         {/* Right Form Panel */}
-        <div className="p-8 md:p-10 bg-[#0b1612] text-white flex flex-col justify-center">
-          <h2 className="text-2xl font-bold mb-1">
+        <div className="p-8 md:p-10 bg-[#103529] text-white flex flex-col justify-center">
+          <h2 className="text-2xl font-extrabold mb-1 bg-gradient-to-r from-emerald-200 via-teal-100 to-white bg-clip-text text-transparent">
             {mode === 'login' ? 'Masuk ke Akun Anda' : 'Buat Akun Baru'}
           </h2>
-          <p className="text-sm text-slate-400 mb-6">
+          <p className="text-sm text-emerald-100/70 mb-6">
             {mode === 'login'
               ? 'Selamat datang kembali!'
               : 'Mulai kelola perawatan motor Anda'}
