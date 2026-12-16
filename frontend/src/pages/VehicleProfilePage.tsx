@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Bike, Calendar, Edit3, Flag, Loader2, Sparkles } from 'lucide-react';
+import { Bike, Calendar, Edit3, Loader2 } from 'lucide-react';
 import { api } from '../api/client';
 import type { User, Vehicle } from '../types/motocare';
-import { MotorcycleIllustration } from '../components/MotorcycleIllustration';
 import { formatDateID } from '../utils/dateUtils';
 
 interface VehicleProfilePageProps {
@@ -75,7 +74,11 @@ export const VehicleProfilePage: React.FC<VehicleProfilePageProps> = ({
           {vehicle && !editing ? (
             <>
               <div className="flex flex-col sm:flex-row items-center gap-6 bg-slate-50/80 rounded-2xl p-5 border border-slate-100">
-                <MotorcycleIllustration className="w-52 shrink-0" />
+                <img
+                  src="/motor-vespa.jpg"
+                  alt="Motor"
+                  className="w-48 shrink-0 rounded-xl mix-blend-multiply object-contain"
+                />
                 <div className="flex-1 text-center sm:text-left space-y-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -230,24 +233,24 @@ export const VehicleProfilePage: React.FC<VehicleProfilePageProps> = ({
           )}
         </div>
 
-        {/* Right Motivation Card */}
-        <div className="rounded-3xl bg-gradient-to-br from-[#0b1f17] via-[#0e2d21] to-[#081510] text-white p-6 flex flex-col justify-between shadow-lg">
-          <div className="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
-            <Flag className="w-5 h-5 text-emerald-400" />
-          </div>
-          <div className="my-8">
-            <h3 className="text-xl font-bold leading-snug">
-              Motor kamu siap untuk perjalanan berikutnya!
+        {/* Right Motorcycle Showcase */}
+        <div className="rounded-3xl bg-white border border-slate-200/70 p-6 flex flex-col items-center justify-center gap-4 shadow-sm">
+          <div className="text-center">
+            <span className="inline-block px-3 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold uppercase tracking-widest text-emerald-700 mb-1.5">
+              Personal Assistant
+            </span>
+            <h3 className="text-2xl font-extrabold tracking-tight text-slate-900">
+              Motor<span className="text-emerald-600">Care</span>{' '}
+              <span className="text-xs font-bold align-top px-1.5 py-0.5 rounded-md bg-slate-900 text-emerald-400">
+                AI
+              </span>
             </h3>
-            <p className="text-xs text-emerald-200/70 mt-2">
-              Perawatan tepat waktu menjaga performa mesin tetap optimal dan
-              menghemat biaya perbaikan jangka panjang.
-            </p>
           </div>
-          <div className="flex items-center gap-2 text-xs text-emerald-300 font-medium">
-            <Sparkles className="w-4 h-4" />
-            MotoCare AI Smart Reminder
-          </div>
+          <img
+            src="/motor-duo.png"
+            alt="Motor"
+            className="w-full max-w-xs object-contain mix-blend-multiply"
+          />
         </div>
       </div>
     </div>

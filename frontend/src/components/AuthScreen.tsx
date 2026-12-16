@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Loader2, Lock, Mail, User as UserIcon, Wrench } from 'lucide-react';
+import { Loader2, Lock, Mail, User as UserIcon } from 'lucide-react';
 import { api } from '../api/client';
 import type { User } from '../types/motocare';
-import { MotorcycleIllustration } from './MotorcycleIllustration';
 
 interface AuthScreenProps {
   onAuthenticated: (user: User) => void;
@@ -50,21 +49,19 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
         {/* Left Visual Panel */}
         <div className="relative p-8 flex flex-col justify-between bg-gradient-to-br from-[#0e261d] via-[#0b1a14] to-[#07110d] text-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg">
-              <Wrench className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold">
-                MotoCare <span className="text-emerald-400">AI</span>
-              </h1>
-              <p className="text-xs text-emerald-200/70">
-                Ride Smart, Care Better
-              </p>
-            </div>
+            <img
+              src="/logo-motorcare.png"
+              alt="MotoCare AI"
+              className="h-12 w-auto object-contain"
+            />
           </div>
 
           <div className="my-6">
-            <MotorcycleIllustration className="w-full max-w-xs mx-auto drop-shadow-2xl" />
+            <img
+              src="/motor-duo.png"
+              alt="Motor"
+              className="w-full max-w-sm mx-auto object-contain drop-shadow-2xl"
+            />
           </div>
 
           <p className="text-xs text-emerald-200/60">

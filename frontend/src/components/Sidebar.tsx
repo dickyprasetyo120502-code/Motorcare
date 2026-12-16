@@ -8,7 +8,6 @@ import {
   LogOut,
   MessageSquareText,
   Settings,
-  Wrench,
 } from 'lucide-react';
 import type { PageTab, User } from '../types/motocare';
 
@@ -61,18 +60,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-[#0b1612] text-white border-r border-emerald-950/60 z-30">
         {/* Brand */}
-        <div className="flex items-center gap-3 px-6 py-6 border-b border-white/10">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-900/50">
-            <Wrench className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold tracking-tight leading-tight">
-              MotoCare <span className="text-emerald-400">AI</span>
-            </h1>
-            <p className="text-[11px] text-emerald-200/60">
-              Ride Smart, Care Better
-            </p>
-          </div>
+        <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
+          <img
+            src="/logo-motorcare.png"
+            alt="MotoCare AI"
+            className="h-11 w-auto object-contain"
+          />
         </div>
 
         {/* Navigation */}

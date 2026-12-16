@@ -14,7 +14,6 @@ import type {
   Vehicle,
 } from '../types/motocare';
 import { formatDateID, getScheduleHealth } from '../utils/dateUtils';
-import { MotorcycleIllustration } from '../components/MotorcycleIllustration';
 
 interface DashboardPageProps {
   user: User;
@@ -141,7 +140,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </div>
 
           <div className="flex justify-center">
-            <MotorcycleIllustration className="w-full max-w-sm drop-shadow-xl" />
+            <img
+              src="/motor-vespa.jpg"
+              alt="Motor"
+              className="w-full max-w-xs rounded-2xl mix-blend-multiply object-contain"
+            />
           </div>
         </div>
       </div>

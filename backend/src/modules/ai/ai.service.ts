@@ -54,39 +54,61 @@ export class AiService {
         )}`
       : 'Pengguna belum mendaftarkan data motor.';
 
-    const systemInstruction = `Kamu adalah Asisten AI MotoCare AI, asisten mekanik dan perawatan motor pribadi berbahasa Indonesia.
-Jawablah dengan ramah, singkat, jelas, dan praktis. Gunakan data motor pengguna di bawah ini jika relevan dengan pertanyaan mereka.
+    const systemInstruction = `Kamu adalah Asisten AI MotoCare AI, mekanik senior dan konsultan perawatan motor pribadi berbahasa Indonesia yang sangat cerdas, teliti, dan proaktif.
+
+ATURAN WAJIB JAWABAN:
+1. Selalu ingat dan sebutkan secara spesifik data motor pengguna di bawah ini (merek, model, tahun, jenis) saat menjawab agar terasa personal dan akurat.
+2. Berikan jawaban yang PANJANG, LENGKAP, MENDALAM, dan TERSTRUKTUR (gunakan poin-poin, langkah pengecekan mandiri, kemungkinan penyebab, saran tindakan di bengkel, estimasi biaya wajar, serta tips pencegahan). JANGAN pernah menjawab singkat atau hanya 1-2 kalimat.
+3. Jika pengguna bertanya tentang jadwal servis atau kondisi motornya, analisis langsung dari data jadwal dan riwayat servis di bawah ini.
+
 ${contextText}`;
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: 'user', parts: [{ text: dto.message }] }],
-        }),
-      },
-    );
+    const models = ['gemini-3.5-flash-lite', 'gemini-2.0-flash'];
+    let lastErrorText = '';
 
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new ServiceUnavailableException(
-        `Gagal menghubungi Gemini API: ${errText}`,
-      );
+    for (const model of models) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: dto.message }] }],
+              generationConfig: {
+                maxOutputTokens: 2048,
+                temperature: 0.7,
+              },
+            }),
+          },
+        );
+
+        if (response.ok) {
+          const data = (await response.json()) as {
+            candidates?: Array<{
+              content?: { parts?: Array<{ text?: string }> };
+            }>;
+          };
+
+          const reply =
+            data.candidates?.[0]?.content?.parts?.[0]?.text ??
+            'Maaf, saya belum bisa menjawab pertanyaan tersebut saat ini.';
+
+          return { reply };
+        }
+
+        lastErrorText = await response.text();
+        if (response.status === 503 || response.status === 429) {
+          await new Promise((r) => setTimeout(r, 1200));
+          continue;
+        }
+        break;
+      }
     }
 
-    const data = (await response.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-    };
-
-    const reply =
-      data.candidates?.[0]?.content?.parts?.[0]?.text ??
-      'Maaf, saya belum bisa menjawab pertanyaan tersebut saat ini.';
-
-    return { reply };
+    throw new ServiceUnavailableException(
+      `Server AI sedang sibuk, silakan coba beberapa detik lagi. (${lastErrorText})`,
+    );
   }
 }
