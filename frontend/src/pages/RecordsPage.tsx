@@ -88,8 +88,57 @@ export const RecordsPage: React.FC<RecordsPageProps> = ({
         )}
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+      {/* Mobile Card List */}
+      <div className="md:hidden space-y-3">
+        {filtered.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-sm">
+            Belum ada catatan riwayat servis.
+          </div>
+        ) : (
+          filtered.map((rec) => (
+            <div
+              key={rec.id}
+              className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-2"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-bold text-slate-900 text-sm">
+                    {rec.component}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {rec.action} • {formatDateID(rec.serviceDate)}
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                  {formatCurrencyIDR(rec.cost)}
+                </span>
+              </div>
+              {rec.notes && (
+                <p className="text-xs text-slate-600 line-clamp-2">
+                  {rec.notes}
+                </p>
+              )}
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  onClick={() => setDetailRecord(rec)}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold cursor-pointer"
+                >
+                  Detail
+                </button>
+                <button
+                  onClick={() => handleDelete(rec.id)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop Table */}
+      <div className="hidden md:block bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>

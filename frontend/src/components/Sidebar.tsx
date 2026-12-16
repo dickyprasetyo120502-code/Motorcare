@@ -122,27 +122,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </aside>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-[#0b1612] border-t border-white/10 z-40 px-2 py-1.5 flex items-center justify-around">
-        {navItems.slice(0, 5).map((item) => {
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onSelectTab(item.id)}
-              className={`relative flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-medium transition-colors cursor-pointer ${
-                isActive ? 'text-emerald-400' : 'text-slate-400'
-              }`}
-            >
-              {item.icon}
-              <span>{item.label.split(' ')[0]}</span>
-              {item.id === 'notifications' && unreadCount > 0 && (
-                <span className="absolute top-1 right-1.5 w-4 h-4 text-[9px] font-bold rounded-full bg-rose-500 text-white flex items-center justify-center">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
-          );
-        })}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-[#0b1612]/95 backdrop-blur-md border-t border-white/10 z-40 px-1 py-1.5 flex items-center justify-around">
+        {navItems
+          .filter((item) => item.id !== 'notifications')
+          .map((item) => {
+            const isActive = activeTab === item.id;
+            const shortLabel =
+              item.id === 'ai'
+                ? 'AI'
+                : item.id === 'vehicle'
+                  ? 'Motor'
+                  : item.label.split(' ')[0];
+            return (
+              <button
+                key={item.id}
+                onClick={() => onSelectTab(item.id)}
+                className={`relative flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-[10px] font-medium transition-colors cursor-pointer ${
+                  isActive ? 'text-emerald-400' : 'text-slate-400'
+                }`}
+              >
+                {item.icon}
+                <span>{shortLabel}</span>
+              </button>
+            );
+          })}
       </nav>
     </>
   );

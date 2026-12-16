@@ -97,7 +97,7 @@ export const AiAssistantPage: React.FC<AiAssistantPageProps> = ({ user }) => {
       </div>
 
       {/* Chat Box */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm flex flex-col h-[520px] overflow-hidden">
+      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm flex flex-col h-[calc(100dvh-270px)] min-h-[380px] max-h-[560px] overflow-hidden">
         <div className="flex-1 p-5 space-y-4 overflow-y-auto">
           {messages.map((msg) => (
             <div
