@@ -33,7 +33,7 @@ interface AuthScreenProps {
 }
 
 export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
-  const [mode, setMode] = useState<'login' | 'register'>('register');
+  const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -90,7 +90,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-emerald-50/70 to-slate-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#071812] via-[#0b261c] to-[#05120d] flex items-center justify-center p-4">
       <div className="w-full max-w-4xl rounded-3xl overflow-hidden bg-[#123d2f] border border-emerald-700/40 shadow-2xl grid md:grid-cols-2">
         {/* Left Visual Panel */}
         <div className="relative p-8 flex flex-col justify-between bg-gradient-to-br from-[#164a39] via-[#123d2f] to-[#0d2e23] text-white">
@@ -133,25 +133,19 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
             </div>
           )}
 
-          {/* Google OAuth Button */}
-          <div className="mb-5">
-            {googleClientId ? (
+          {/* Google OAuth Button (hanya tampil jika VITE_GOOGLE_CLIENT_ID terisi) */}
+          {googleClientId && (
+            <div className="mb-5">
               <div ref={googleBtnRef} className="flex justify-center" />
-            ) : (
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center text-xs text-emerald-200/80">
-                Untuk mengaktifkan tombol <strong>Login dengan Google</strong>,
-                isi <code className="text-emerald-300">VITE_GOOGLE_CLIENT_ID</code>{' '}
-                di <code className="text-emerald-300">frontend/.env</code>.
+              <div className="flex items-center gap-3 my-4">
+                <div className="flex-1 h-px bg-white/15" />
+                <span className="text-[11px] text-emerald-100/60">
+                  atau dengan email
+                </span>
+                <div className="flex-1 h-px bg-white/15" />
               </div>
-            )}
-            <div className="flex items-center gap-3 my-4">
-              <div className="flex-1 h-px bg-white/10" />
-              <span className="text-[11px] text-emerald-200/50">
-                atau dengan email
-              </span>
-              <div className="flex-1 h-px bg-white/10" />
             </div>
-          </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
