@@ -1,7 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, Lock, Mail, User as UserIcon } from 'lucide-react';
 import { api } from '../api/client';
 import type { User } from '../types/motocare';
+
+declare global {
+  interface Window {
+    google?: {
+      accounts: {
+        id: {
+          initialize: (config: {
+            client_id: string;
+            callback: (response: { credential: string }) => void;
+          }) => void;
+          renderButton: (
+            parent: HTMLElement,
+            options: {
+              theme?: string;
+              size?: string;
+              width?: number;
+              text?: string;
+              shape?: string;
+            },
+          ) => void;
+        };
+      };
+    };
+  }
+}
 
 interface AuthScreenProps {
   onAuthenticated: (user: User) => void;
@@ -14,6 +39,36 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const googleBtnRef = useRef<HTMLDivElement>(null);
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+  useEffect(() => {
+    if (!googleClientId || !googleBtnRef.current || !window.google) return;
+    window.google.accounts.id.initialize({
+      client_id: googleClientId,
+      callback: async (response) => {
+        setError('');
+        setLoading(true);
+        try {
+          const user = await api.googleAuth(response.credential);
+          onAuthenticated(user);
+        } catch (err) {
+          setError(
+            err instanceof Error ? err.message : 'Gagal login dengan Google',
+          );
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
+    window.google.accounts.id.renderButton(googleBtnRef.current, {
+      theme: 'outline',
+      size: 'large',
+      width: 320,
+      text: 'continue_with',
+      shape: 'pill',
+    });
+  }, [googleClientId, onAuthenticated]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,7 +90,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d2e23] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-white via-emerald-50/70 to-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-4xl rounded-3xl overflow-hidden bg-[#123d2f] border border-emerald-700/40 shadow-2xl grid md:grid-cols-2">
         {/* Left Visual Panel */}
         <div className="relative p-8 flex flex-col justify-between bg-gradient-to-br from-[#164a39] via-[#123d2f] to-[#0d2e23] text-white">
@@ -77,6 +132,26 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
               {error}
             </div>
           )}
+
+          {/* Google OAuth Button */}
+          <div className="mb-5">
+            {googleClientId ? (
+              <div ref={googleBtnRef} className="flex justify-center" />
+            ) : (
+              <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center text-xs text-emerald-200/80">
+                Untuk mengaktifkan tombol <strong>Login dengan Google</strong>,
+                isi <code className="text-emerald-300">VITE_GOOGLE_CLIENT_ID</code>{' '}
+                di <code className="text-emerald-300">frontend/.env</code>.
+              </div>
+            )}
+            <div className="flex items-center gap-3 my-4">
+              <div className="flex-1 h-px bg-white/10" />
+              <span className="text-[11px] text-emerald-200/50">
+                atau dengan email
+              </span>
+              <div className="flex-1 h-px bg-white/10" />
+            </div>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (

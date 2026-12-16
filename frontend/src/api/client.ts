@@ -43,6 +43,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(data),
     }),
+  googleAuth: (credential: string) =>
+    request<User>('/users/google-auth', {
+      method: 'POST',
+      body: JSON.stringify({ credential }),
+    }),
   getUsers: () => request<User[]>('/users'),
   getUser: (id: string) => request<User>(`/users/${id}`),
   updateUser: (

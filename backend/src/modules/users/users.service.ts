@@ -46,6 +46,49 @@ export class UsersService {
     return safeUser;
   }
 
+  async googleAuth(credential: string) {
+    const res = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`,
+    );
+    if (!res.ok) {
+      throw new UnauthorizedException('Token Google tidak valid');
+    }
+
+    const payload = (await res.json()) as {
+      email?: string;
+      name?: string;
+      aud?: string;
+    };
+
+    const clientId = process.env.GOOGLE_CLIENT_ID;
+    if (clientId && payload.aud !== clientId) {
+      throw new UnauthorizedException('Google Client ID tidak sesuai');
+    }
+
+    if (!payload.email) {
+      throw new UnauthorizedException('Email Google tidak ditemukan');
+    }
+
+    let user = await this.prisma.user.findUnique({
+      where: { email: payload.email },
+      include: { vehicle: true },
+    });
+
+    if (!user) {
+      user = await this.prisma.user.create({
+        data: {
+          name: payload.name || payload.email.split('@')[0],
+          email: payload.email,
+          password: `google-oauth-${Date.now()}`,
+        },
+        include: { vehicle: true },
+      });
+    }
+
+    const { password: _, ...safeUser } = user;
+    return safeUser;
+  }
+
   findAll() {
     return this.prisma.user.findMany({
       select: userSelect,

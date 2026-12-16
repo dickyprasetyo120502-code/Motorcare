@@ -25,6 +25,11 @@ export class UsersController {
     return this.usersService.login(body.email, body.password);
   }
 
+  @Post('google-auth')
+  googleAuth(@Body('credential') credential: string) {
+    return this.usersService.googleAuth(credential);
+  }
+
   @Get()
   findAll() {
     return this.usersService.findAll();
